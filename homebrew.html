@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criar homebrew | Arkhranos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <form id="formHomebrew">
+      <label for="imageUpload">Escolha uma imagem</label>
+      <input type="file" id="imageUpload" name="imageUpload" accept="image/*" required>
+
+      <label for="nome">Nome da homebrew</label>
+      <input type="text" name="nome" id="nome" placeholder="Nome da homebrew" required>
+
+      <label for="link">Link da homebrew</label>
+      <input type="url" name="link" id="link" placeholder="https://..." required>
+
+    <label for="descricao">Descrição breve</label>
+    <textarea id="descricao" name="descricao" placeholder="Descreva sua homebrew em poucas palavras" required></textarea>
+
+      <button type="submit">Salvar homebrew</button>
+      <p id="mensagemCadastro" role="status"></p>
+
+
+      <button type="button" id="voltar" onclick="window.location.href='pagina2.html'">Voltar</button>
+
+</form>   
+    
+</body>
+</html>
+
+<script src="homebrew.js"></script>

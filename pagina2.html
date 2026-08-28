@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Arkhranos</title>
+    <link rel="stylesheet" href="pagina2.css">
+
+
+</head>
+
+<body>
+
+
+    
+<div class = "menu"> 
+<div class="configuracoes">
+    <button type="button" id="btnConfiguracoes" aria-expanded="false" aria-controls="opcoesConfiguracoes">
+        Configurações
+    </button>
+    <div class="opcoes-configuracoes" id="opcoesConfiguracoes" hidden>
+        <a href="index.html" >Não é você? Sair</a>
+    </div>
+
+
+
+</div>
+
+<a href="https://discord.gg/arkhranos" target="_blank"> Discord </a>
+<a href="#titulo-principal"> Início </a>
+<a href="homebrew.html"> Criar sua própria homebrew </a>
+
+</div>
+
+
+    <header>
+        <h1 id="titulo-principal">Arkhranos</h1>
+
+        <p>
+            O lugar definitivo para encontrar todas as homebrews
+            do universo de Dungeons & Dragons.
+        </p>
+
+
+
+
+    </header>
+
+    <main>
+
+        <h2>Destaques</h2>
+
+        <div class="grade-destaques" id="gradeDestaques"></div>
+
+        <div class="destaques-divisor" aria-hidden="true">
+            <span></span>
+            <span></span>
+        </div>
+
+
+        <section class="biblioteca" aria-labelledby="tituloBiblioteca">
+            <div class="biblioteca-cabecalho">
+                <div>
+                    <span class="sobretitulo">Explore o acervo</span>
+                    <h2 id="tituloBiblioteca">Todas as homebrews</h2>
+                </div>
+                <p id="contadorHomebrews" aria-live="polite"></p>
+            </div>
+
+            <label for="pesquisar">Pesquisar no acervo</label>
+            <input
+                type="search"
+                id="pesquisar"
+                placeholder="Buscar por nome..."
+            >
+
+            <div class="grade-homebrews" id="gradeHomebrews"></div>
+        </section>
+
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Rick. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="homebrew.js"></script>
+
+</body>
+
+</html>

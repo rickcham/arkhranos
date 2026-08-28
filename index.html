@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  
+    
+<h1> Arkhranos</h1>
+
+
+
+
+<div class="login">
+
+    
+<img src="imagens/dado.png" alt="">
+
+<p>Venha tornar suas Homebrews em uma realidade <br>     para que todos possam ver!</p>
+
+
+<div id ="mensagem">
+
+</div>
+
+ <form class="campo">
+
+    <label for="username">Nome</label>
+<input type="text" id="nome" placeholder="Digite seu Nome completo">
+
+<label for="email">Email</label>
+<input type="email" id="email" placeholder="Digite seu Email">
+
+<label for="Senha">Senha</label>
+<input type="password" id="senha" placeholder="Digite sua Senha">
+
+<button type="button" id="entrar">Entrar</button>
+</div>
+</form>
+
+
+
+</body>
+</html>
+
+
+    <script>
+
+          const entrar = document.getElementById('entrar'); 
+const validarEmailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/; 
+const validarSenhaRegex = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d]{8,}$/;
+const mensagem = document.getElementById('mensagem'); 
+
+function resetMensagem() {
+    mensagem.textContent = '';
+    mensagem.classList.remove('erro', 'sucesso');
+}
+
+function checar(e) { 
+    e.preventDefault(); 
+    resetMensagem();
+    
+    // .trim() remove espaços extras no início e no fim
+    const nome = document.getElementById('nome').value.trim(); 
+    const email = document.getElementById('email').value; 
+    const senha = document.getElementById('senha').value; 
+
+    // Divide o nome pelos espaços e remove itens vazios
+    const partes = nome.split(/\s+/);
+
+    // Validação do Nome e Sobrenome
+    if (nome === "" || nome.length < 3 || !/^[A-Za-zÀ-ÿ]+(?:\s+[A-Za-zÀ-ÿ]+)+$/.test(nome)) { 
+        mensagem.classList.add('erro');
+        mensagem.textContent = 'Nome inválido: digite seu nome (mínimo 3 caracteres, apenas letras e espaços)'; 
+    } else if (partes.length < 2) {
+        mensagem.classList.add('erro');
+        mensagem.textContent = 'Por favor, digite seu nome e sobrenome';
+    } else if (!email.includes('@') || !validarEmailRegex.test(email)) { 
+        mensagem.classList.add('erro');
+        mensagem.textContent = 'Email Inválido'; 
+    } else if (!validarSenhaRegex.test(senha)) { 
+        mensagem.classList.add('erro');
+        mensagem.textContent = 'A senha deve ter no mínimo 8 caracteres, incluindo letras e números'; 
+    } else { 
+        mensagem.classList.add('sucesso');
+        mensagem.textContent = 'Login bem-sucedido! Redirecionando...';
+
+        setTimeout(() => { 
+sessionStorage.setItem("logado", "true");
+
+            window.location.href = "pagina2.html"; 
+        }, 1000); 
+    } 
+} 
+
+entrar.addEventListener('click', checar);
+window.addEventListener('pageshow', () => {
+    resetMensagem();
+});
+
+
+</script>
