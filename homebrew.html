@@ -21,6 +21,9 @@
     <label for="descricao">Descrição breve</label>
     <textarea id="descricao" name="descricao" placeholder="Descreva sua homebrew em poucas palavras" required></textarea>
 
+      <label for="preco">Preço da homebrew (R$)</label>
+      <input type="number" name="preco" id="preco" min="0" step="0.01" value="4.99" placeholder="4.99" required>
+
       <button type="submit">Salvar homebrew</button>
       <p id="mensagemCadastro" role="status"></p>
 
